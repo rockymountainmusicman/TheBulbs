@@ -1,0 +1,20 @@
+# TheBulbs
+
+A tube saturator VST3 and standalone app. Six tube voicings, triode or pentode wiring, bias, drive, dry/wet mix, and high-pass and
+low-pass filters around the tube stage. Runs 4x oversampled; mono in is copied to both sides. The window is resizable.
+
+The tube models are independent approximations written from general knowledge of how these tube families behave. They are not
+measurements of, and are not affiliated with or endorsed by, any tube maker or amplifier maker.
+
+## Controls
+* **Tube**: 12AU7 / ECC82 (clean, low-gain), KT66 (round, bold low end), ECC83 / 12AX7 (high gain, bright), 6V6 (soft, compressed, mid-forward),
+  KT88 (big, clean headroom), EL34 (upper-mid bite).
+* **Wiring**: Triode (rounder, more 2nd harmonic) or Pentode (harder, more 3rd harmonic).
+* **Drive** 0 to 10 (up to +30 dB into the tube), **Bias** -5 to +5 (hotter bias gives more even-harmonic asymmetry), **Mix**, **Output**.
+* **High-pass** (20 Hz = off) before the tube so low end does not flood it; **Low-pass** (20 kHz = off) after it to tame fizz.
+* Power-supply sag: pentodes and the 6V6 / KT66 / EL34 relax a little under sustained loud playing.
+* 11 presets. The bulbs glow with the output level.
+
+## Build
+Push to GitHub; the Actions workflow builds the VST3 and standalone app (Windows, macOS, Linux) with JUCE 8, runs the DSP test and builds a
+Windows installer. Manufacturer: uFx (`uFx1`), plugin code `Bulb`.
