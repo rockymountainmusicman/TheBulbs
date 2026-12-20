@@ -15,6 +15,12 @@ measurements of, and are not affiliated with or endorsed by, any tube maker or a
 * Power-supply sag: pentodes and the 6V6 / KT66 / EL34 relax a little under sustained loud playing.
 * 11 presets. The bulbs glow with the output level.
 
+## Presets
+The bar at the top of the window lists the factory presets and **Your presets**. **<** and **>** step through them. **Save** asks for
+a name and stores all the current settings in `Documents / uFx Presets / TheBulbs` (a small `.ufxpreset` file, safe to copy to another
+computer); **Delete** moves one of your presets to the trash, and **Open the presets folder** shows them. The same presets appear in
+the TheBulbs built into The Workshop.
+
 ## Build
 Push to GitHub; the Actions workflow builds the VST3 and standalone app (Windows, macOS, Linux) with JUCE 8, runs the DSP test and builds a
 Windows installer. Manufacturer: uFx (`uFx1`), plugin code `Bulb`.
