@@ -26,7 +26,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout TheBulbsProcessor::createLay
     l.add (fl ("mix",    "Mix",    { 0.f, 100.f, 0.1f }, 100.f, 0));
     l.add (fl ("hp",     "High-pass", { 20.f, 1000.f, 1.f, 0.35f }, 20.f, 0));
     l.add (fl ("lp",     "Low-pass",  { 1000.f, 20000.f, 1.f, 0.35f }, 20000.f, 0));
-    l.add (fl ("output", "Output", { -18.f, 18.f, 0.1f }, 0.f, 1));
+    l.add (fl ("output", "Output", { -18.f, 18.f, 0.1f }, -6.6f, 1));
     return l;
 }
 
@@ -160,16 +160,16 @@ namespace
     {
         static const std::vector<Preset> t {
             { "Default",             {} },
-            { "Clean Warmth",        { { "tube", 0 }, { "mode", 0 }, { "drive", 2.f }, { "mix", 100.f } } },
-            { "Preamp Push",         { { "tube", 2 }, { "mode", 0 }, { "drive", 4.f }, { "bias", 1.f } } },
-            { "Smooth Saturation",   { { "tube", 1 }, { "mode", 0 }, { "drive", 4.5f }, { "lp", 12000.f } } },
-            { "Small Amp Glue",      { { "tube", 3 }, { "mode", 1 }, { "drive", 3.5f }, { "bias", 1.5f } } },
-            { "Big Clean",           { { "tube", 4 }, { "mode", 0 }, { "drive", 3.f } } },
-            { "Crunch",              { { "tube", 5 }, { "mode", 1 }, { "drive", 6.f }, { "hp", 90.f }, { "lp", 9000.f } } },
-            { "Bright Edge",         { { "tube", 2 }, { "mode", 1 }, { "drive", 5.f }, { "hp", 140.f } } },
-            { "Parallel Heat",       { { "tube", 2 }, { "mode", 0 }, { "drive", 8.f }, { "mix", 30.f }, { "hp", 100.f } } },
-            { "Tamed Fizz",          { { "tube", 5 }, { "mode", 1 }, { "drive", 9.f }, { "lp", 5500.f }, { "output", -4.f } } },
-            { "Tape-ish Round",      { { "tube", 1 }, { "mode", 0 }, { "drive", 3.f }, { "bias", -1.f }, { "lp", 9000.f } } },
+            { "Clean Warmth",        { { "tube", 0 }, { "mode", 0 }, { "drive", 2.f }, { "mix", 100.f }, { "output", 2.3f } } },
+            { "Preamp Push",         { { "tube", 2 }, { "mode", 0 }, { "drive", 4.f }, { "bias", 1.f }, { "output", -10.1f } } },
+            { "Smooth Saturation",   { { "tube", 1 }, { "mode", 0 }, { "drive", 4.5f }, { "lp", 12000.f }, { "output", -4.8f } } },
+            { "Small Amp Glue",      { { "tube", 3 }, { "mode", 1 }, { "drive", 3.5f }, { "bias", 1.5f }, { "output", -5.2f } } },
+            { "Big Clean",           { { "tube", 4 }, { "mode", 0 }, { "drive", 3.f }, { "output", 1.6f } } },
+            { "Crunch",              { { "tube", 5 }, { "mode", 1 }, { "drive", 6.f }, { "hp", 90.f }, { "lp", 9000.f }, { "output", -10.0f } } },
+            { "Bright Edge",         { { "tube", 2 }, { "mode", 1 }, { "drive", 5.f }, { "hp", 140.f }, { "output", -11.0f } } },
+            { "Parallel Heat",       { { "tube", 2 }, { "mode", 0 }, { "drive", 8.f }, { "mix", 30.f }, { "hp", 100.f }, { "output", -5.6f } } },
+            { "Tamed Fizz",          { { "tube", 5 }, { "mode", 1 }, { "drive", 9.f }, { "lp", 5500.f }, { "output", -14.9f } } },
+            { "Tape-ish Round",      { { "tube", 1 }, { "mode", 0 }, { "drive", 3.f }, { "bias", -1.f }, { "lp", 9000.f }, { "output", -0.1f } } },
         };
         return t;
     }
@@ -188,11 +188,10 @@ void TheBulbsProcessor::applyPreset (int index)
     const auto& t = presetTable();
     if (! juce::isPositiveAndBelow (index, (int) t.size())) return;
 
-    const juce::StringArray keep { "output" };
+    // every preset sets the output too, so that they all come out about as loud: 3 dB over a dry Telecaster
     for (auto* prm : getParameters())
         if (auto* p = dynamic_cast<juce::RangedAudioParameter*> (prm))
-            if (! keep.contains (p->paramID))
-                p->setValueNotifyingHost (p->getDefaultValue());
+            p->setValueNotifyingHost (p->getDefaultValue());
 
     for (const auto& kv : t[(size_t) index].values)
         if (auto* p = apvts.getParameter (kv.first))
